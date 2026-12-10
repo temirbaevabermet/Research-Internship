@@ -1,0 +1,70 @@
+meters,type,instance,room
+[2],boiler,1,bathroom
+[3],solar thermal pumping station,1,bathroom
+[4],laptop computer,1,study
+[4],laptop computer,3,
+[5],washer dryer,1,utility
+[6],dish washer,1,kitchen
+[7],television,1,lounge
+[8],light,1,
+[8],light,2,kitchen
+[9],HTPC,1,lounge
+[10],kettle,1,kitchen
+[10],food processor,1,kitchen
+[10],toasted sandwich maker,1,kitchen
+[11],toaster,1,kitchen
+[11],kitchen aid,1,kitchen
+[11],food processor,2,kitchen
+[12],fridge freezer,1,kitchen
+[13],microwave,1,kitchen
+[14],computer monitor,1,study
+[15],audio system,1,study
+[16],breadmaker,1,kitchen
+[17],audio amplifier,1,lounge
+[18],broadband router,1,hall
+[19],light,3,lounge
+[20],soldering iron,1,study
+[21],ethernet switch,1,study
+[21],USB hub,1,study
+[22],vacuum cleaner,1,
+[23],light,4,kitchen
+[24],light,5,"bedroom,1"
+[26],light,6,lounge
+[27],tablet computer charger,1,lounge
+[28],active subwoofer,1,lounge
+[29],light,7,lounge
+[30],radio,1,lounge
+[31],light,8,kitchen
+[32],wireless phone charger,1,kitchen
+[32],audio system,2,kitchen
+[33],light,9,utility
+[34],mobile phone charger,1,"bedroom,1"
+[35],light,10,"bedroom,1"
+[36],coffee maker,1,kitchen
+[37],radio,2,kitchen
+[38],mobile phone charger,2,"bedroom,1"
+[38],baby monitor,2,"bedroom,1"
+[38],radio,3,"bedroom,1"
+[39],hair dryer,1,"bedroom,1"
+[40],hair straighteners,1,"bedroom,1"
+[41],clothes iron,1,"bedroom,1"
+[42],oven,1,kitchen
+[43],computer,1,hall
+[43],external hard disk,1,hall
+[44],light,11,"bedroom,2"
+[45],light,12,"bedroom,2"
+[46],baby monitor,1,"bedroom,2"
+[47],charger,1,study
+[48],light,13,study
+[49],light,14,study
+[50],light,15,study
+[51],desktop computer,1,study
+[52],fan,1,study
+[53],printer,1,study
+[0],immersion heater,1,bathroom
+[0],water pump,1,lounge
+[0],security alarm,1,hall
+[0],fan,2,bathroom
+[0],drill,1,
+[0],laptop computer,2,
+[25],light,16,
