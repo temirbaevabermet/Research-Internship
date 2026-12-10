@@ -1,0 +1,17 @@
+name: nilm-f3
+channels:
+  - conda-forge
+  - pytorch
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - pytables
+  - scikit-learn
+  - matplotlib
+  - jupyter
+  - pytorch
+  - pip
+  - pip:
+      - tensorflow
+      - pyyaml
