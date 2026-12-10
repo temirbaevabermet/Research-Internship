@@ -1,6 +1,6 @@
 # Literature review (F3, I28)
 
-Full table: <ссылка на Google Sheet>
+Full table: <https://docs.google.com/spreadsheets/d/1eBc7pJ4eJy92zzBhSz9qCULHMH3MIbUm4L8GERuda20/edit?usp=sharing>
 
 ## Gap
 Existing edge-NILM work uses handcrafted features on MCUs or FP32/int8 Seq2Point
