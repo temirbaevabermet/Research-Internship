@@ -27,7 +27,7 @@ Splits by time, no overlap: train 1 Mar–1 Jun 2013, validation 1–15 Jun, tes
 Seq2Point CNN with temporal attention (13.8 k parameters), input 199 samples of log1p-scaled aggregate power, outputs power and
 ON/OFF. Weights quantised to 8, 4 and 2 bits by PTQ and QAT; models converted to full-integer TFLite for TFLite Micro.
 Baselines: always-OFF, training mean, and the original Seq2Point of Zhang et al. (FP32, no attention, 10.2 M parameters).
-First baseline run: laptop MAE 8.38 W with Zhang vs 7.89 W with the main model; a constant "always ON" prediction already gives
+First baseline run: laptop MAE 8.29 W with Zhang vs 7.89 W with the main model; a constant "always ON" prediction already gives
 laptop F1 0.91, and for the lamp predicting 0 W gives the lowest MAE (0.72 W).
 
 ## Metrics
