@@ -1,0 +1,62 @@
+# Experiment 1 (F3, I28): frozen settings for all week-2/3 runs.
+# Change values only through a new config file (exp2.yaml, ...), never silently here.
+task: F3
+dataset:
+  name: ukdale
+  url: https://zenodo.org/records/13917372/files/ukdale.h5?download=1   # CC BY 4.0, not stored in the repo
+  file: ukdale.h5
+  building: 1
+  mains: [1]
+  sample_period_s: 6
+  ffill_limit: 5                 # fill gaps up to 5 samples (30 s)
+  mode: quick                    # quick | full
+  splits:                        # by time, no overlap
+    quick:
+      train: ['2013-03-01', '2013-06-01']
+      val:   ['2013-06-01', '2013-06-15']
+      test:  ['2013-06-15', '2013-07-15']
+    full:
+      train: ['2013-01-01', '2014-01-01']
+      val:   ['2014-01-01', '2014-02-01']
+      test:  ['2014-02-01', '2014-05-01']
+
+appliances:                      # meter, ON threshold (W), clipping cap / normaliser (W)
+  kettle:          {meter: 10, on_w: 1000, cap: 3100}   # high-power reference
+  fridge:          {meter: 12, on_w: 50,   cap: 300}    # mid-power reference
+  htpc:            {meter: 9,  on_w: 15,   cap: 150}    # reference (median ON 68 W)
+  laptop:          {meter: 4,  on_w: 10,   cap: 100}    # low-power target (median ON 20 W)
+  livingroom_lamp: {meter: 19, on_w: 4,    cap: 100}    # low-power target (median ON 16 W)
+
+preprocessing:
+  window: 199                    # samples (about 20 min); odd so the midpoint is exact
+  input_transform: log1p         # log1p | linear
+  log_scale_w: 10.0              # x = log1p(P / 10 W), then standardised with TRAIN mean/std
+  skip_windows_across_gaps: false  # true: drop windows whose 199 samples are not continuous in time
+
+model:                           # main model: Seq2Point + temporal attention
+  channels: [16, 32, 32]
+  kernels: [9, 7, 5]
+  att_dim: 16
+  hidden: 64
+
+training:
+  batch: 1024
+  lr: 0.002
+  lr_qat: 0.0003
+  lr_baseline: 0.001             # Zhang 2018 baseline (Adam)
+  lambda_cls: 0.5                # weight of the ON/OFF head loss
+  epochs: {quick: 10, full: 30}
+  epochs_qat: {quick: 3, full: 10}
+  train_stride: {quick: 2, full: 1}
+  eval_stride: 3
+  wbits: [8, 4, 2]               # weight bit-widths (2 bit = ternary)
+  deterministic: true            # cudnn.deterministic, no benchmark
+
+seeds: [0, 1, 2, 3, 4]
+
+metrics: [MAE_W, SAE, F1, Precision, Recall, MCC]
+
+paths:
+  data_dir: nilm_data            # Colab + Drive: /content/drive/MyDrive/nilm_data
+  results_dir: results
+  figures_dir: figures
