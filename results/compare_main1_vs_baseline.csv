@@ -1,0 +1,8 @@
+metric,F1,F1,F1,F1,MAE_W,MAE_W,MAE_W,MAE_W,MCC,MCC,MCC,MCC
+model,always_off,train_mean,seq2point_zhang2018,seq2point_ta,always_off,train_mean,seq2point_zhang2018,seq2point_ta,always_off,train_mean,seq2point_zhang2018,seq2point_ta
+appliance,,,,,,,,,,,,
+fridge,0.0,0.0,0.858,0.831,42.222,45.922,14.473,16.617,0.0,0.0,0.77,0.729
+htpc,0.0,0.0,0.695,0.695,12.56,18.386,8.938,9.71,0.0,0.0,0.636,0.636
+kettle,0.0,0.0,0.913,0.904,9.694,23.497,4.434,3.866,0.0,0.0,0.913,0.904
+laptop,0.0,0.911,0.904,0.908,19.204,11.292,8.19,8.138,0.0,0.0,0.225,0.244
+livingroom_lamp,0.0,0.0,0.128,0.055,0.718,2.576,2.073,1.411,0.0,0.0,0.083,0.047
