@@ -14,11 +14,17 @@ src/data.py                  UK-DALE download / reading (NILMTK HDF5) and seq2po
 src/models.py                Seq2Point (Zhang 2018) baseline; Seq2Point + temporal attention with weight fake-quantisation
 src/metrics.py               MAE, SAE, F1, precision, recall, MCC; long-format results CSV
 src/train.py                 training and evaluation loops
+src/deploy.py                PyTorch -> TensorFlow -> int8 TFLite; TFLite inference, memory and latency
 scripts/run_baselines.py     always-OFF, train mean, Zhang 2018  -> results/baseline.csv
 scripts/run_main.py          main model FP32, PTQ and QAT at W8/W4/W2 -> results/main.csv
+scripts/run_deploy.py        int8 TFLite of the FP32 / QAT models: accuracy, Flash, activations -> results/deploy.csv
+scripts/check_data.py        leakage and unit checks -> results/checks.csv
+scripts/make_results_v1.py   Results v1 table and figures -> results/results_v1.csv, figures/table1.*
 notebooks/00_explore.ipynb   data exploration of UK-DALE house 1
 notebooks/01_baseline.ipynb  first baseline run (week 1, before the code was split into src/)
 notebooks/02_run_experiments.ipynb   runs the scripts on Kaggle / Colab
+notebooks/02_main.ipynb      main experiment 1 (FP32) + comparison with baselines + attention plot
+notebooks/03_main2_quant.ipynb       main experiment 2 (PTQ/QAT, int8 TFLite), checks, Results v1
 docs/                        literature, data card, proposal, baseline results
 results/                     result CSVs (long format: task, model, appliance, precision, metric, value, seed)
 figures/                     figures made from the CSVs
@@ -40,6 +46,9 @@ conda env create -f environment.yml && conda activate nilm-f3
 python scripts/run_baselines.py --config configs/exp1.yaml --seeds 0
 python scripts/run_main.py      --config configs/exp1.yaml --seeds 0 --fp32-only
 python scripts/run_main.py      --config configs/exp1.yaml --seeds 0 1 2 3 4
+python scripts/run_deploy.py    --config configs/exp1.yaml --seed 0
+python scripts/check_data.py    --config configs/exp1.yaml
+python scripts/make_results_v1.py --seed 0
 ```
 Options: `--mode full` (full-length splits), `--appliances laptop livingroom_lamp`, environment variable
 `NILM_DATA_DIR` (where `ukdale.h5` is kept), `NILM_EPOCHS` (short test runs).
