@@ -1,0 +1,54 @@
+check,appliance,split,status,detail
+"time splits ordered, no overlap",all,all,PASS,train 2013-03-01..2013-06-01; val 2013-06-01..2013-06-15; test 2013-06-15..2013-07-15
+input mean/std from train only,all,all,PASS,"train mean 3.3510, std 0.5920 (all splits would give 3.3133, 0.5752)"
+windows inside their split,kettle,train,PASS,2013-03-01 00:00:00+00:00 .. 2013-05-31 23:59:54+00:00 UTC
+windows spanning a time gap,kettle,train,WARN,"75,062 of 1,266,743 windows (5.9 %)"
+windows inside their split,kettle,val,PASS,2013-06-01 00:00:00+00:00 .. 2013-06-14 23:59:54+00:00 UTC
+windows spanning a time gap,kettle,val,WARN,"9,394 of 200,782 windows (4.7 %)"
+windows inside their split,kettle,test,PASS,2013-06-15 00:00:00+00:00 .. 2013-07-14 23:59:54+00:00 UTC
+windows spanning a time gap,kettle,test,WARN,"9,264 of 431,642 windows (2.1 %)"
+aggregate in watts (median 50-2000),kettle,train,PASS,median aggregate 231 W
+appliance in watts (median ON between threshold and cap),kettle,train,PASS,"median ON 2345.0 W, threshold 1000 W, cap 3100 W"
+share of samples above cap,kettle,train,PASS,0.000 %
+appliance > aggregate + 5 W (meter mismatch),kettle,train,PASS,0.05 % of samples
+windows inside their split,fridge,train,PASS,2013-03-01 00:00:00+00:00 .. 2013-05-31 23:59:54+00:00 UTC
+windows spanning a time gap,fridge,train,WARN,"60,880 of 1,297,524 windows (4.7 %)"
+windows inside their split,fridge,val,PASS,2013-06-01 00:00:00+00:00 .. 2013-06-14 23:59:54+00:00 UTC
+windows spanning a time gap,fridge,val,WARN,"8,440 of 201,210 windows (4.2 %)"
+windows inside their split,fridge,test,PASS,2013-06-15 00:00:00+00:00 .. 2013-07-14 23:59:54+00:00 UTC
+windows spanning a time gap,fridge,test,WARN,"11,272 of 431,414 windows (2.6 %)"
+aggregate in watts (median 50-2000),fridge,train,PASS,median aggregate 230 W
+appliance in watts (median ON between threshold and cap),fridge,train,PASS,"median ON 86.0 W, threshold 50 W, cap 300 W"
+share of samples above cap,fridge,train,PASS,0.042 %
+appliance > aggregate + 5 W (meter mismatch),fridge,train,PASS,0.04 % of samples
+windows inside their split,htpc,train,PASS,2013-03-01 00:00:00+00:00 .. 2013-05-31 23:59:54+00:00 UTC
+windows spanning a time gap,htpc,train,WARN,"33,721 of 1,300,543 windows (2.6 %)"
+windows inside their split,htpc,val,PASS,2013-06-01 00:00:00+00:00 .. 2013-06-14 23:59:54+00:00 UTC
+windows spanning a time gap,htpc,val,WARN,"6,730 of 201,297 windows (3.3 %)"
+windows inside their split,htpc,test,PASS,2013-06-15 00:00:00+00:00 .. 2013-07-14 23:59:54+00:00 UTC
+windows spanning a time gap,htpc,test,WARN,"7,296 of 431,737 windows (1.7 %)"
+aggregate in watts (median 50-2000),htpc,train,PASS,median aggregate 229 W
+appliance in watts (median ON between threshold and cap),htpc,train,PASS,"median ON 67.0 W, threshold 15 W, cap 150 W"
+share of samples above cap,htpc,train,PASS,0.000 %
+appliance > aggregate + 5 W (meter mismatch),htpc,train,PASS,0.00 % of samples
+windows inside their split,laptop,train,PASS,2013-03-05 21:48:42+00:00 .. 2013-05-31 22:15:24+00:00 UTC
+windows spanning a time gap,laptop,train,WARN,"27,051 of 456,858 windows (5.9 %)"
+windows inside their split,laptop,val,PASS,2013-06-03 18:40:30+00:00 .. 2013-06-13 21:20:00+00:00 UTC
+windows spanning a time gap,laptop,val,WARN,"3,887 of 47,408 windows (8.2 %)"
+windows inside their split,laptop,test,PASS,2013-06-18 12:18:48+00:00 .. 2013-07-08 13:25:18+00:00 UTC
+windows spanning a time gap,laptop,test,WARN,"6,429 of 41,999 windows (15.3 %)"
+aggregate in watts (median 50-2000),laptop,train,PASS,median aggregate 323 W
+appliance in watts (median ON between threshold and cap),laptop,train,PASS,"median ON 21.0 W, threshold 10 W, cap 100 W"
+share of samples above cap,laptop,train,PASS,0.004 %
+appliance > aggregate + 5 W (meter mismatch),laptop,train,PASS,0.00 % of samples
+windows inside their split,livingroom_lamp,train,PASS,2013-03-01 00:00:00+00:00 .. 2013-05-31 23:59:54+00:00 UTC
+windows spanning a time gap,livingroom_lamp,train,WARN,"33,326 of 1,277,698 windows (2.6 %)"
+windows inside their split,livingroom_lamp,val,PASS,2013-06-01 00:00:00+00:00 .. 2013-06-14 23:59:54+00:00 UTC
+windows spanning a time gap,livingroom_lamp,val,WARN,"6,522 of 201,302 windows (3.2 %)"
+windows inside their split,livingroom_lamp,test,PASS,2013-06-15 00:00:00+00:00 .. 2013-07-14 23:59:54+00:00 UTC
+windows spanning a time gap,livingroom_lamp,test,WARN,"7,296 of 431,738 windows (1.7 %)"
+aggregate in watts (median 50-2000),livingroom_lamp,train,PASS,median aggregate 229 W
+appliance in watts (median ON between threshold and cap),livingroom_lamp,train,PASS,"median ON 17.0 W, threshold 4 W, cap 100 W"
+share of samples above cap,livingroom_lamp,train,PASS,0.000 %
+appliance > aggregate + 5 W (meter mismatch),livingroom_lamp,train,PASS,0.00 % of samples
+"model selection on validation, test used once",all,all,PASS,src/train.py keeps the epoch with the lowest validation MAE; test is evaluated after training
