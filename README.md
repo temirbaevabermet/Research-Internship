@@ -9,6 +9,8 @@ on embedded smart meters?
 
 ```
 configs/exp1.yaml            frozen settings: splits, appliances, window, model, training, seeds, metrics
+configs/ablation_a1..a4.yaml week-3 ablations (start from exp1.yaml with `base:` and change one setting each)
+configs/robust_r1.yaml       robustness check: windows across data gaps removed
 src/config.py                load the config, seeds and deterministic GPU settings
 src/data.py                  UK-DALE download / reading (NILMTK HDF5) and seq2point windows
 src/models.py                Seq2Point (Zhang 2018) baseline; Seq2Point + temporal attention with weight fake-quantisation
@@ -19,12 +21,14 @@ scripts/run_baselines.py     always-OFF, train mean, Zhang 2018  -> results/base
 scripts/run_main.py          main model FP32, PTQ and QAT at W8/W4/W2 -> results/main.csv
 scripts/run_deploy.py        int8 TFLite of the FP32 / QAT models: accuracy, Flash, activations -> results/deploy.csv
 scripts/check_data.py        leakage and unit checks -> results/checks.csv
+scripts/inspect_meters.py    columns of every meter; finds the meter with active + apparent power (A3)
 scripts/make_results_v1.py   Results v1 table and figures -> results/results_v1.csv, figures/table1.*
 notebooks/00_explore.ipynb   data exploration of UK-DALE house 1
 notebooks/01_baseline.ipynb  first baseline run (week 1, before the code was split into src/)
 notebooks/02_run_experiments.ipynb   runs the scripts on Kaggle / Colab
 notebooks/02_main.ipynb      main experiment 1 (FP32) + comparison with baselines + attention plot
 notebooks/03_main2_quant.ipynb       main experiment 2 (PTQ/QAT, int8 TFLite), checks, Results v1
+notebooks/04_ablations.ipynb main model and ablations A1-A4, R1 with seeds 0-4 (week 3)
 docs/                        literature, data card, proposal, baseline results
 results/                     result CSVs (long format: task, model, appliance, precision, metric, value, seed)
 figures/                     figures made from the CSVs
@@ -52,6 +56,13 @@ python scripts/make_results_v1.py --seed 0
 ```
 Options: `--mode full` (full-length splits), `--appliances laptop livingroom_lamp`, environment variable
 `NILM_DATA_DIR` (where `ukdale.h5` is kept), `NILM_EPOCHS` (short test runs).
+
+## Week-3 code changes
+
+* Windows now have a channel axis, `XW` is (windows, channels, 199). `notebooks/01_baseline.ipynb` and
+  `notebooks/02_main.ipynb` were run with the week-2 code (single-channel windows) and are kept as records of those runs.
+* New options (defaults keep the exp1 behaviour): `model.attention`, `preprocessing.reactive_input`, `training.act_bits`,
+  `model_name`. `run_deploy.py` also tests int8 models with separate power and ON/OFF output tensors (`int8_split`).
 
 ## Reproducibility
 
