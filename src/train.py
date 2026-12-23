@@ -29,7 +29,7 @@ def predict_raw(model, split, idx, bs=8192):
     model.eval()
     outs = []
     for s in range(0, len(idx), bs):
-        out = model(split['XW'][idx[s:s + bs]].unsqueeze(1))
+        out = model(split['XW'][idx[s:s + bs]])
         out = torch.stack(out[:2], 1) if isinstance(out, tuple) else out
         outs.append(out.float().cpu())
     return torch.cat(outs).numpy()
@@ -73,7 +73,7 @@ def train(model, data, a, cfg, epochs, lr, kind, tag=''):
         perm = tr_idx[torch.randperm(len(tr_idx), device=tr_idx.device)]
         for s in range(0, len(perm), t['batch']):
             b = perm[s:s + t['batch']]
-            xb, yb = tr['XW'][b].unsqueeze(1), tr['Y'][b + H]
+            xb, yb = tr['XW'][b], tr['Y'][b + H]
             if kind == 'baseline':
                 loss = F.mse_loss(model(xb), yb)
             else:

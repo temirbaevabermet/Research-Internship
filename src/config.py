@@ -12,8 +12,7 @@ def load_config(path, mode=None):
     Values that differ between quick and full mode ({quick: .., full: ..}) are resolved,
     so the rest of the code sees plain numbers.
     """
-    with open(path) as f:
-        cfg = yaml.safe_load(f)
+    cfg = _read(path)
     mode = mode or os.environ.get('NILM_MODE') or cfg['dataset']['mode']
     if mode not in ('quick', 'full'):
         raise ValueError(f'mode must be quick or full, got {mode!r}')
@@ -27,6 +26,23 @@ def load_config(path, mode=None):
         cfg['training']['epochs_qat'] = min(cfg['training']['epochs_qat'], int(os.environ['NILM_EPOCHS']))
     if os.environ.get('NILM_DATA_DIR'):
         cfg['paths']['data_dir'] = os.environ['NILM_DATA_DIR']
+    return cfg
+
+
+def _merge(base, over):
+    out = dict(base)
+    for k, v in over.items():
+        out[k] = _merge(base[k], v) if isinstance(v, dict) and isinstance(base.get(k), dict) else v
+    return out
+
+
+def _read(path):
+    """A config may start from another one: `base: exp1.yaml` (path relative to this file), then only the changes."""
+    with open(path) as f:
+        cfg = yaml.safe_load(f)
+    if 'base' in cfg:
+        base = _read(os.path.join(os.path.dirname(os.path.abspath(path)), cfg.pop('base')))
+        cfg = _merge(base, cfg)
     return cfg
 
 
