@@ -34,7 +34,8 @@ def main():
         '; '.join(f'{k} {a.date()}..{b.date()}' for k, (a, b) in sd.items()))
 
     splits = load_splits(cfg)
-    prep, (mean, std) = prepare(splits, cfg, 'cpu')
+    prep, st = prepare(splits, cfg, 'cpu')
+    mean, std = st['mean'], st['std']
     W, period = cfg['preprocessing']['window'], cfg['dataset']['sample_period_s']
 
     # 2. normalisation statistics come from the training split only
