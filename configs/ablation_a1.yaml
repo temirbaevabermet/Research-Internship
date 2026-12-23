@@ -1,0 +1,7 @@
+# A1: no temporal attention (context = mean over time). Everything else as exp1.yaml.
+base: exp1.yaml
+model_name: a1_no_attention
+model:
+  attention: false
+training:
+  wbits: [4, 2]

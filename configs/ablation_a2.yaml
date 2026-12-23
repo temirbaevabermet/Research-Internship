@@ -1,0 +1,7 @@
+# A2: linear input scaling (standardised watts) instead of log1p. Everything else as exp1.yaml.
+base: exp1.yaml
+model_name: a2_linear_input
+preprocessing:
+  input_transform: linear
+training:
+  wbits: [4, 2]

@@ -1,6 +1,7 @@
 # Experiment 1 (F3, I28): frozen settings for all week-2/3 runs.
 # Change values only through a new config file (exp2.yaml, ...), never silently here.
 task: F3
+model_name: seq2point_ta     # name of the model in the results CSVs (ablations use their own)
 dataset:
   name: ukdale
   url: https://zenodo.org/records/13917372/files/ukdale.h5?download=1   # CC BY 4.0, not stored in the repo
@@ -31,13 +32,15 @@ preprocessing:
   window: 199                    # samples (about 20 min); odd so the midpoint is exact
   input_transform: log1p         # log1p | linear
   log_scale_w: 10.0              # x = log1p(P / 10 W), then standardised with TRAIN mean/std
-  skip_windows_across_gaps: false  # true: drop windows whose 199 samples are not continuous in time
+  skip_windows_across_gaps: false  # true: drop windows whose 199 samples are not continuous in time (R1)
+  reactive_input: false          # A3: true adds reactive power Q (from a meter with active + apparent power) as channel 2
 
 model:                           # main model: Seq2Point + temporal attention
   channels: [16, 32, 32]
   kernels: [9, 7, 5]
   att_dim: 16
   hidden: 64
+  attention: true                # A1: false
 
 training:
   batch: 1024
@@ -50,6 +53,7 @@ training:
   train_stride: {quick: 2, full: 1}
   eval_stride: 3
   wbits: [8, 4, 2]               # weight bit-widths (2 bit = ternary)
+  act_bits: null                 # A4: 8 = also fake-quantise activations to int8 during QAT
   deterministic: true            # cudnn.deterministic, no benchmark
 
 seeds: [0, 1, 2, 3, 4]

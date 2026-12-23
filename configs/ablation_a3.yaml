@@ -1,0 +1,8 @@
+# A3: reactive power Q as a second input channel (Q = sqrt(S^2 - P^2) from a meter with active and apparent power).
+# The meter is found automatically; set dataset.q_meter to choose it. Everything else as exp1.yaml.
+base: exp1.yaml
+model_name: a3_reactive_input
+preprocessing:
+  reactive_input: true
+training:
+  wbits: [4]

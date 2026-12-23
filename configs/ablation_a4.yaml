@@ -1,0 +1,6 @@
+# A4: activation-aware QAT (activations fake-quantised to int8 during QAT, as on the meter). Everything else as exp1.yaml.
+base: exp1.yaml
+model_name: a4_act_qat
+training:
+  wbits: [8, 4, 2]
+  act_bits: 8

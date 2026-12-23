@@ -1,0 +1,7 @@
+# R1: drop windows that span a gap in the data (15 % of laptop test windows). Everything else as exp1.yaml.
+base: exp1.yaml
+model_name: r1_gap_free
+preprocessing:
+  skip_windows_across_gaps: true
+training:
+  wbits: [4, 2]
