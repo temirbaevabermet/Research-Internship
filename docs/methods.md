@@ -1,8 +1,5 @@
 # Methods (draft v1), F3 / I28
 
-*Draft for D8. Every number below is taken from `configs/exp1.yaml` and the code in `src/` and `scripts/`.
-Items marked [to check] must be confirmed before the final version.*
-
 ## 1. Data
 
 We used house 1 of the UK Domestic Appliance-Level Electricity dataset (UK-DALE; Kelly & Knottenbelt, 2015), in the
