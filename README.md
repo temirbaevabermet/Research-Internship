@@ -36,6 +36,9 @@ figures/                     figures made from the CSVs
 
 ## Data
 
+The aggregate input is the **apparent power** of meter 1 (the only quantity this meter stores); reactive power for
+ablation A3 comes from meter 54. Details in `docs/data_card.md`.
+
 UK-DALE (Kelly & Knottenbelt, 2015), NILMTK-format HDF5 from Zenodo record 13917372 (CC BY 4.0).
 The file (about 3.3 GB) is downloaded automatically and is **not** stored in this repository.
 See `docs/data_card.md`.
@@ -64,8 +67,27 @@ Options: `--mode full` (full-length splits), `--appliances laptop livingroom_lam
 * New options (defaults keep the exp1 behaviour): `model.attention`, `preprocessing.reactive_input`, `training.act_bits`,
   `model_name`. `run_deploy.py` also tests int8 models with separate power and ON/OFF output tensors (`int8_split`).
 
+## Reproduce the statistics and figures
+
+No GPU and no dataset are needed; both scripts read only the CSV files in `results/`:
+```bash
+python scripts/make_stats.py      # results/ablation_stats.csv, results/ablation_summary.csv, figures/fig_ablations.png
+python scripts/make_figures.py    # figures/fig2..fig5, figures/table2_multiseed.md
+```
+
+## Results so far
+
+* `docs/results_v1.md`: Results v1 (week 2, seed 0)
+* `docs/results_w3.md`: main model and ablations with seeds 0-4 (week 3)
+* `docs/methods.md`: Methods draft
+
 ## Reproducibility
 
 * Splits are by time with no overlap; the input mean / std come from the training split only.
 * `training.deterministic: true` makes two runs with the same seed give the same numbers on the same GPU.
 * Every result row stores its seed; week 3 reports mean ± std over seeds 0–4.
+
+## Licence
+
+Code: MIT licence (`LICENSE`). Data: UK-DALE, CC BY 4.0 (Kelly & Knottenbelt, 2015; Zenodo record 13917372),
+not redistributed here.

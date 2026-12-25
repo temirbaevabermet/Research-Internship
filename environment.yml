@@ -8,6 +8,7 @@ dependencies:
   - pandas
   - pytables
   - scikit-learn
+  - scipy
   - matplotlib
   - jupyter
   - pytorch
