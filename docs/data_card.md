@@ -10,7 +10,12 @@
 ## Content
 - 5 UK homes; this project uses **house 1** only.
 - Whole-house (mains) power and sub-metered appliances. Appliance meters report about every 6 s.
-- Read with pandas/PyTables from `/building1/elec/meter<N>`; active power, resampled to 6 s; gaps up to 30 s forward-filled.
+- Read with pandas/PyTables from `/building1/elec/meter<N>`, averaged onto a 6 s grid; gaps up to 30 s forward-filled.
+- **Aggregate input = apparent power.** Meter 1 (whole house, 6 s) stores only `('power', 'apparent')`
+  (see `results/meter_columns.csv`); the code uses it because no active power exists for this meter.
+  Appliance meters store active power.
+- **Reactive power (ablation A3)** comes from meter 54, the 1 s mains record with both active power P and apparent
+  power S: Q = sqrt(max(S^2 - P^2, 0)), averaged onto the same 6 s grid.
 
 ## Appliances used
 
